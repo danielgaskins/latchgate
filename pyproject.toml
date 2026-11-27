@@ -1,0 +1,66 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "latchgate"
+version = "0.1.0"
+description = "Zero-decode circuit-breaker compiler and runtime for open-weights LLMs, video DiTs, and embodied world models"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+authors = [{ name = "Daniel Gaskins", email = "hello@danielgaskins.com" }]
+dependencies = [
+  "numpy>=1.24",
+  "safetensors>=0.4",
+  "torch>=2.1",
+]
+keywords = [
+  "ai-control",
+  "circuit-breakers",
+  "cosmos",
+  "diffusers",
+  "interpretability",
+  "mechanistic-interpretability",
+  "robotics",
+  "sae",
+  "sparse-autoencoders",
+  "vllm",
+  "world-models",
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Science/Research",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Operating System :: OS Independent",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+[project.urls]
+Homepage = "https://github.com/danielgaskins/latchgate"
+Creator = "https://danielgaskins.com/"
+Repository = "https://github.com/danielgaskins/latchgate"
+Issues = "https://github.com/danielgaskins/latchgate/issues"
+Documentation = "https://github.com/danielgaskins/latchgate#readme"
+"Mendmark Integration" = "https://github.com/danielgaskins/mendmark"
+
+[project.optional-dependencies]
+hub = ["huggingface-hub>=0.23"]
+llm = ["transformers>=4.40", "huggingface-hub>=0.23"]
+diffusers = ["diffusers>=0.30", "huggingface-hub>=0.23"]
+dev = ["pytest>=8.0", "huggingface-hub>=0.23"]
+
+[project.scripts]
+latchgate = "latchgate.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+addopts = "-q"
+testpaths = ["tests"]

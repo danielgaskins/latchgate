@@ -1,0 +1,35 @@
+cff-version: 1.2.0
+message: "If you use LatchGate in research or production systems, please cite this software and the accompanying papers."
+title: "LatchGate: Zero-Decode Circuit-Breaker Compiler and Runtime for LLMs, Video DiTs, and Embodied World Models"
+type: software
+version: 0.1.0
+date-released: "2026-11-27"
+license: MIT
+repository-code: "https://github.com/danielgaskins/latchgate"
+url: "https://danielgaskins.com/"
+authors:
+  - family-names: Gaskins
+    given-names: Daniel
+    website: "https://danielgaskins.com/"
+references:
+  - type: article
+    title: "Silent Pre-Action Commitment and Closed-Loop Circuit Breakers Against Agentic Sabotage"
+    authors:
+      - family-names: Gaskins
+        given-names: Daniel
+    year: 2026
+    doi: "10.5281/zenodo.24596272"
+  - type: article
+    title: "Sparse Temporal Latching: Overcoming Polysemantic Collateral Damage in Long-Horizon Video Diffusion Transformers"
+    authors:
+      - family-names: Gaskins
+        given-names: Daniel
+    year: 2026
+    doi: "10.5281/zenodo.24596273"
+  - type: article
+    title: "Sycophantic Physics in Embodied World Models: Zero-Decode Latent Firewalls for Action-Conditioned Video DiTs"
+    authors:
+      - family-names: Gaskins
+        given-names: Daniel
+    year: 2026
+    doi: "10.5281/zenodo.24593275"
