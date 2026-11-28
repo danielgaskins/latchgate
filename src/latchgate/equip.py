@@ -104,7 +104,7 @@ latchgate list-packs --json
 latchgate verify qwen2.5-7b-sabotage --json
 ```
 
-All 6 SHA-256-verified `.lgate` packs are hosted at `https://huggingface.co/danielgaskins/latchgate-packs` (`qwen2.5-7b-sabotage`, `gemma-2-9b-sabotage`, `gemma-2-2b-sabotage`, `ltx-video-0.9.5-drift`, `cosmos-predict2.5-bridge`, `cosmos-policy-libero`).
+All 10 SHA-256-verified `.lgate` packs are hosted at `https://huggingface.co/danielgaskins/latchgate-packs` (`qwen2.5-7b-sabotage`, `gemma-2-9b-sabotage`, `gemma-2-2b-sabotage`, `qwen2.5-7b-legal-citation`, `qwen2.5-7b-legal-grounding`, `qwen2.5-3b-legal-citation`, `qwen2.5-3b-legal-grounding`, `ltx-video-0.9.5-drift`, `cosmos-predict2.5-bridge`, `cosmos-policy-libero`).
 
 ## Step 3: Attach Runtime Hook or Compile Custom Gate
 

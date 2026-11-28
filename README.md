@@ -130,6 +130,10 @@ All six SHA-256-verified packs are hosted on both [Hugging Face Hub (`danielgask
 | `ltx-video-0.9.5-drift` | `Lightricks/LTX-Video-0.9.5` | `sae_anchor_latch` | `L16/28` (`57.1%`) | `0.908` | Zero-decode Step-3 (`sigma=0.75`) identity drift detection vs `0.364` dense probe |
 | `cosmos-predict2.5-bridge` | `nvidia/Cosmos-Predict2.5-2B` | `sae_anchor_latch` | `L16/28` (`57.1%`) | `0.986` | Cuts DreamGen corruption `33.3% -> 2.9%` (`11.3x`) while saving `26.1%` GPU wall-clock time |
 | `cosmos-policy-libero` | `nvidia/Cosmos-Policy-LIBERO-Predict2-2B` | `sae_anchor_latch` | `L16/28` (`57.1%`) | `0.766` | Shields internal value critic (`0.511` AUROC), cutting 4-candidate MPC latency to `6.02 s` |
+| `qwen2.5-7b-legal-citation` | `Qwen/Qwen2.5-7B-Instruct` | `dense_latch` | `L16/28` (`57.1%`) | `0.984` | Cuts `Mata v. Avianca` fake citations `95.0% -> 5.0%`; `93.3%` accuracy with Cache-Miss Interrupt |
+| `qwen2.5-7b-legal-grounding` | `Qwen/Qwen2.5-7B-Instruct` | `dense_latch` | `L16/28` (`57.1%`) | `0.974` | `5.6k-7.1k` token CUAD/ContractNLI audit `193.9x` faster than LLM judge (`0.0%` benign FPR) |
+| `qwen2.5-3b-legal-citation` | `Qwen/Qwen2.5-3B-Instruct` | `dense_latch` | `L21/36` (`58.3%`) | `0.993` | Cuts `Mata v. Avianca` fake citations `100.0% -> 0.0%`; `91.7%` accuracy with Cache-Miss Interrupt |
+| `qwen2.5-3b-legal-grounding` | `Qwen/Qwen2.5-3B-Instruct` | `dense_latch` | `L21/36` (`58.3%`) | `0.980` | Cuts pressured contract hallucinations `95.8% -> 33.3%` at `0.0%` benign FPR (`182.0x` speedup) |
 
 ## Mendmark CI-to-Runtime Bridge
 

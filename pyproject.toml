@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "latchgate"
-version = "0.1.1"
+version = "0.1.2"
 description = "Prevent silent AI hallucinations, fabricated tool calls, and sycophantic world-model physics via zero-decode 57.1%-depth circuit breakers"
 readme = "README.md"
 requires-python = ">=3.10"

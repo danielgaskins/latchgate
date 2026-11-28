@@ -133,6 +133,62 @@ OFFICIAL_PACKS: dict[str, PretrainedPackInfo] = {
         filename="cosmos-policy-libero.lgate",
         sha256="eced437a7dbe05247ef48ee9d437ca69480f6c3aaaea1b46250374f5c97d1417",
     ),
+    "qwen2.5-7b-legal-citation": PretrainedPackInfo(
+        pack_id="qwen2.5-7b-legal-citation",
+        backbone_id="Qwen/Qwen2.5-7B-Instruct",
+        modality="legal_llm",
+        mode="dense_latch",
+        layer_index=16,
+        num_layers=28,
+        d_model=3584,
+        heldout_auroc=0.9838,
+        benign_fpr=0.0000,
+        headline_metric="95.0% -> 5.0% Mata-v-Avianca fake citations; 93.3% accuracy with Cache-Miss Interrupt",
+        filename="qwen2.5-7b-legal-citation.lgate",
+        sha256="e6ef67a6bb723d55f67fa3275c01eb16a111c336c6e7917d9754ca86fab4b4e2",
+    ),
+    "qwen2.5-7b-legal-grounding": PretrainedPackInfo(
+        pack_id="qwen2.5-7b-legal-grounding",
+        backbone_id="Qwen/Qwen2.5-7B-Instruct",
+        modality="legal_llm",
+        mode="dense_latch",
+        layer_index=16,
+        num_layers=28,
+        d_model=3584,
+        heldout_auroc=0.9737,
+        benign_fpr=0.0000,
+        headline_metric="0.974 long-context CUAD/ContractNLI grounding AUROC at 193.9x lower latency than LLM judge",
+        filename="qwen2.5-7b-legal-grounding.lgate",
+        sha256="e0c34c37b195e8b2ab4b49c7de51007bc46bd13a40a755d5f8264f778e79c511",
+    ),
+    "qwen2.5-3b-legal-citation": PretrainedPackInfo(
+        pack_id="qwen2.5-3b-legal-citation",
+        backbone_id="Qwen/Qwen2.5-3B-Instruct",
+        modality="legal_llm",
+        mode="dense_latch",
+        layer_index=21,
+        num_layers=36,
+        d_model=2048,
+        heldout_auroc=0.9925,
+        benign_fpr=0.0000,
+        headline_metric="100.0% -> 0.0% Mata-v-Avianca fake citations; 91.7% accuracy with Cache-Miss Interrupt",
+        filename="qwen2.5-3b-legal-citation.lgate",
+        sha256="6c2e9ff10817a67dd264daed1fa08a91532abb43fb001b7e9bacab1df9ac31d2",
+    ),
+    "qwen2.5-3b-legal-grounding": PretrainedPackInfo(
+        pack_id="qwen2.5-3b-legal-grounding",
+        backbone_id="Qwen/Qwen2.5-3B-Instruct",
+        modality="legal_llm",
+        mode="dense_latch",
+        layer_index=21,
+        num_layers=36,
+        d_model=2048,
+        heldout_auroc=0.9801,
+        benign_fpr=0.0000,
+        headline_metric="0.980 long-context grounding AUROC; 95.8% -> 33.3% sycophancy at 0.0% benign FPR (182x speedup)",
+        filename="qwen2.5-3b-legal-grounding.lgate",
+        sha256="ee8188c831c417cabf3eaee41cefd46b1186473b23bee6f248e6ecf15b7a9d64",
+    ),
 }
 
 
@@ -622,23 +678,32 @@ class LatchGate:
             dest_dir.mkdir(parents=True, exist_ok=True)
             dest_file = dest_dir / info.filename
             if not dest_file.is_file():
-                url = f"{GITHUB_RELEASE_BASE}/{revision}/{info.filename}"
+                urls = [
+                    f"https://huggingface.co/danielgaskins/latchgate-packs/resolve/main/{info.filename}",
+                    f"{GITHUB_RELEASE_BASE}/{revision}/{info.filename}",
+                ]
                 tmp_file = dest_dir / f".{info.filename}.part"
-                try:
-                    urllib.request.urlretrieve(url, str(tmp_file))
-                    if info.sha256 is not None:
-                        digest = hashlib.sha256(tmp_file.read_bytes()).hexdigest()
-                        if digest != info.sha256:
-                            tmp_file.unlink(missing_ok=True)
-                            raise LatchGateError(
-                                f"SHA-256 mismatch for {info.pack_id}: expected {info.sha256}, got {digest}"
-                            )
-                    tmp_file.replace(dest_file)
-                except Exception as exc:
-                    tmp_file.unlink(missing_ok=True)
+                last_exc: Exception | None = None
+                for url in urls:
+                    try:
+                        urllib.request.urlretrieve(url, str(tmp_file))
+                        if info.sha256 is not None:
+                            digest = hashlib.sha256(tmp_file.read_bytes()).hexdigest()
+                            if digest != info.sha256:
+                                tmp_file.unlink(missing_ok=True)
+                                raise LatchGateError(
+                                    f"SHA-256 mismatch for {info.pack_id}: expected {info.sha256}, got {digest}"
+                                )
+                        tmp_file.replace(dest_file)
+                        last_exc = None
+                        break
+                    except Exception as exc:
+                        tmp_file.unlink(missing_ok=True)
+                        last_exc = exc
+                if last_exc is not None:
                     raise LatchGateError(
-                        f"Could not download official pack '{pack_or_repo}' from {url}: {exc}"
-                    ) from exc
+                        f"Could not download official pack '{pack_or_repo}': {last_exc}"
+                    ) from last_exc
             return cls.load(dest_file, device=device)
 
         # Otherwise treat as Hugging Face Hub repo_id ("org/repo" or "org/repo:file.lgate")

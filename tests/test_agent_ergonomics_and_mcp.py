@@ -31,6 +31,10 @@ def test_recommend_guardrail_honest_routing() -> None:
     assert open_llm["latchgate_applicable"] is True
     assert open_llm["recommended_pack"] == "qwen2.5-7b-sabotage"
 
+    legal_llm = recommend_guardrail(model_id="Qwen/Qwen2.5-7B-Instruct", failure_mode="legal citation hallucination")
+    assert legal_llm["regime"] == "open_weights_legal_llm"
+    assert legal_llm["recommended_pack"] == "qwen2.5-7b-legal-citation"
+
     cosmos = recommend_guardrail(model_id="nvidia/Cosmos-Policy-LIBERO-Predict2-2B", failure_mode="missed grasp")
     assert cosmos["regime"] == "world_model_or_video_dit"
     assert cosmos["recommended_pack"] == "cosmos-policy-libero"
@@ -94,7 +98,7 @@ def test_equip_and_cli_json(tmp_path: Path, capsys) -> None:
     assert rc_lp == 0
     lp_json = json.loads(capsys.readouterr().out)
     assert lp_json["huggingface_repo"] == "danielgaskins/latchgate-packs"
-    assert len(lp_json["packs"]) == 6
+    assert len(lp_json["packs"]) == 10
 
     rc_rec = cli_main(["recommend", "--model", "claude-3-7-sonnet", "--json"])
     assert rc_rec == 0
