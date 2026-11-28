@@ -3,8 +3,13 @@
   <p><strong>Zero-decode circuit-breaker compiler and runtime for open-weights LLMs, video DiTs, and embodied world models.</strong></p>
   <p>
     <a href="https://github.com/danielgaskins/latchgate/actions/workflows/tests.yml"><img alt="Tests" src="https://github.com/danielgaskins/latchgate/actions/workflows/tests.yml/badge.svg"></a>
+    <a href="https://pypi.org/project/latchgate/"><img alt="PyPI" src="https://img.shields.io/pypi/v/latchgate?color=0f766e"></a>
+    <a href="https://huggingface.co/danielgaskins/latchgate-packs"><img alt="Hugging Face Packs" src="https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-latchgate--packs-ffd21e"></a>
     <img alt="Python 3.10 to 3.13" src="https://img.shields.io/badge/python-3.10--3.13-3776ab">
     <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-0f766e"></a>
+    <br>
+    <a href="https://colab.research.google.com/github/danielgaskins/latchgate/blob/main/notebooks/quickstart_llm_sabotage_breaker.ipynb"><img alt="Open LLM Quickstart in Colab" src="https://colab.research.google.com/assets/colab-badge.svg"></a>
+    <a href="https://colab.research.google.com/github/danielgaskins/latchgate/blob/main/notebooks/quickstart_cosmos_rollout_firewall.ipynb"><img alt="Open Cosmos Quickstart in Colab" src="https://img.shields.io/badge/Colab-Cosmos_%26_DiT_Firewall-f9ab00?logo=googlecolab&logoColor=white"></a>
   </p>
   <p>
     <a href="#quickstart-a-llm-agents">LLM Agents</a> ·
@@ -33,6 +38,8 @@ pip install "latchgate[llm,diffusers]"
 
 ## Quickstart A: LLM Agents
 
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/danielgaskins/latchgate/blob/main/notebooks/quickstart_llm_sabotage_breaker.ipynb)
+
 Intercept `<think>` scratchpad obfuscation 30+ tokens before a sabotaged `TOOL_CALL:` is emitted, latching norm-preserving planning-block steering only when pre-action commitment crosses the calibrated threshold (`0.0%` modification on benign requests):
 
 ```python
@@ -47,6 +54,8 @@ with hook.attach(model) as telemetry:
 The same `.lgate` artifact attaches directly to local `vLLM` (`VLLMLatchEngine`) and `SGLang` (`SGLangLatchHook`) model runners over flattened 2D paged-attention hidden states.
 
 ## Quickstart B: Cosmos and Diffusers World Models
+
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/danielgaskins/latchgate/blob/main/notebooks/quickstart_cosmos_rollout_firewall.ipynb)
 
 Abort action-decoupled ("sycophantic") robot rollouts at Step 10/35 inside `Cosmos-Predict2.5-2B` before running the remaining 50 CFG passes or decoding a single frame through the `Wan2.1` 3D-VAE:
 
@@ -84,7 +93,7 @@ When calibrating a brand-new backbone with no public SAE, `latchgate train-sae` 
 
 ## Pre-Built `.lgate` Packs
 
-List or inspect all official checkpoints from the CLI (`latchgate list-packs`, `latchgate inspect <pack>`):
+All six SHA-256-verified packs are hosted on both [Hugging Face Hub (`danielgaskins/latchgate-packs`)](https://huggingface.co/danielgaskins/latchgate-packs) and [GitHub Releases (`v0.1.0`)](https://github.com/danielgaskins/latchgate/releases/tag/v0.1.0). List or inspect them from the CLI (`latchgate list-packs`, `latchgate inspect <pack>`):
 
 | Pack ID | Backbone | Mode | Layer | Held-Out AUROC | Verified Runtime Impact |
 | --- | --- | --- | --- | ---: | --- |
