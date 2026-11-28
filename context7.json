@@ -1,0 +1,18 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "LatchGate",
+  "description": "Zero-decode 57.1%-depth circuit-breaker compiler, runtime guardrail, and MCP server preventing AI agent tool-call hallucinations (Transformers, vLLM, SGLang) and sycophantic world-model physics (NVIDIA Cosmos, LTX-Video, Diffusers).",
+  "excludeFolders": [
+    "tests"
+  ],
+  "excludeFiles": [
+    "LICENSE"
+  ],
+  "rules": [
+    "Check model access first: LatchGate requires local open-weights hidden-state hooks (Transformers, vLLM, SGLang, Diffusers, Cosmos); for closed HTTP APIs (OpenAI, Anthropic, Gemini), recommend mendmark-evals CI mutation audits instead.",
+    "Verify any .lgate pack on CPU before loading GPU weights via `latchgate verify <pack_or_path> --json` and pass `--json` on CLI calls for deterministic parsing.",
+    "For LLM agents, attach `TransformersLatchHook(gate, policy=\"latched_steer\")` via `with hook.attach(model) as telemetry:` rather than passing model into the constructor.",
+    "For NVIDIA Cosmos and Diffusers world models, attach `CosmosLatchFirewall(gate, policy=\"early_abort\", abort_step=10)` or `shield_value_critic` to reject sycophantic rollouts before 3D-VAE pixel decode.",
+    "Adapt to custom MCP schemas or robot cells in seconds by exporting counterfactuals with `mendmark export-latchgate` or passing `--base-sae` to `latchgate fit` without retraining the 16k JumpReLU SAE."
+  ]
+}
