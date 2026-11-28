@@ -1,0 +1,26 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
+  "name": "io.github.danielgaskins/latchgate",
+  "description": "Prevent AI agent tool-call hallucinations and sycophantic world-model physics via 57.1%-depth circuit breakers.",
+  "repository": {
+    "url": "https://github.com/danielgaskins/latchgate",
+    "source": "github"
+  },
+  "version": "0.1.1",
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "latchgate",
+      "version": "0.1.1",
+      "transport": {
+        "type": "stdio"
+      },
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "mcp"
+        }
+      ]
+    }
+  ]
+}

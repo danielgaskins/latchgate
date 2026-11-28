@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "latchgate"
-version = "0.1.0"
-description = "Zero-decode circuit-breaker compiler and runtime for open-weights LLMs, video DiTs, and embodied world models"
+version = "0.1.1"
+description = "Prevent silent AI hallucinations, fabricated tool calls, and sycophantic world-model physics via zero-decode 57.1%-depth circuit breakers"
 readme = "README.md"
 requires-python = ">=3.10"
 license = "MIT"
@@ -16,15 +16,23 @@ dependencies = [
   "torch>=2.1",
 ]
 keywords = [
+  "agent-reliability",
   "ai-control",
+  "ai-guardrails",
   "circuit-breakers",
   "cosmos",
   "diffusers",
+  "hallucination-detection",
   "interpretability",
+  "llm-guardrails",
+  "mcp",
   "mechanistic-interpretability",
   "robotics",
+  "runtime-verification",
   "sae",
+  "sglang",
   "sparse-autoencoders",
+  "tool-calling",
   "vllm",
   "world-models",
 ]
@@ -39,15 +47,21 @@ classifiers = [
   "Programming Language :: Python :: 3.13",
   "Operating System :: OS Independent",
   "Topic :: Scientific/Engineering :: Artificial Intelligence",
+  "Topic :: Software Development :: Quality Assurance",
+  "Topic :: Software Development :: Testing",
+  "Typing :: Typed",
 ]
 
 [project.urls]
-Homepage = "https://github.com/danielgaskins/latchgate"
+Homepage = "https://danielgaskins.com/latchgate.html"
 Creator = "https://danielgaskins.com/"
 Repository = "https://github.com/danielgaskins/latchgate"
 Issues = "https://github.com/danielgaskins/latchgate/issues"
 Documentation = "https://github.com/danielgaskins/latchgate#readme"
-"Mendmark Integration" = "https://github.com/danielgaskins/mendmark"
+"Hugging Face Packs" = "https://huggingface.co/danielgaskins/latchgate-packs"
+"Engineering Guide" = "https://danielgaskins.com/prevent-ai-hallucinations.html"
+"LLM Index" = "https://danielgaskins.com/llms.txt"
+"Mendmark CI Bridge" = "https://github.com/danielgaskins/mendmark"
 
 [project.optional-dependencies]
 hub = ["huggingface-hub>=0.23"]
@@ -60,6 +74,9 @@ latchgate = "latchgate.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+latchgate = ["py.typed"]
 
 [tool.pytest.ini_options]
 addopts = "-q"

@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+__version__ = "0.1.1"
+
 from .compiler import (
     AdaptiveRouteDecision,
     CompileReport,
@@ -12,6 +14,7 @@ from .compiler import (
     fit_manifold_steering_direction,
     load_counterfactual_jsonl,
 )
+from .equip import agent_prompt, build_skill_markdown, equip_project
 from .exceptions import EarlyAbortRollout, LatchGateError
 from .format import (
     OFFICIAL_PACKS,
@@ -20,6 +23,7 @@ from .format import (
     PretrainedPackInfo,
     list_pretrained_packs,
 )
+from .mcp_server import dispatch_tool_call, handle_jsonrpc_message, serve_mcp_stdio
 from .runtime.diffusion import (
     CosmosLatchFirewall,
     CrossAttentionSubjectMask,
@@ -43,8 +47,7 @@ from .sae import (
     load_base_sae,
     train_jumprelu_sae,
 )
-
-__version__ = "0.1.0"
+from .verify import recommend_guardrail, verify_gate
 
 __all__ = [
     "__version__",
@@ -69,15 +72,23 @@ __all__ = [
     "TimestepStandardizer",
     "TransformersLatchHook",
     "VLLMLatchEngine",
+    "agent_prompt",
+    "build_skill_markdown",
     "compute_foreground_spatial_weights",
     "compute_replay_buffer_budget",
     "compute_wsae_channel_weights",
+    "dispatch_tool_call",
+    "equip_project",
     "extract_llm_activations_from_pairs",
     "fit_latchgate",
     "fit_manifold_steering_direction",
+    "handle_jsonrpc_message",
     "list_pretrained_packs",
     "load_base_sae",
     "load_counterfactual_jsonl",
+    "recommend_guardrail",
+    "serve_mcp_stdio",
     "shield_value_critic",
     "train_jumprelu_sae",
+    "verify_gate",
 ]

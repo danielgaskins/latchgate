@@ -1,6 +1,6 @@
 <div align="center">
   <h1>LatchGate</h1>
-  <p><strong>Zero-decode circuit-breaker compiler and runtime for open-weights LLMs, video DiTs, and embodied world models.</strong></p>
+  <p><strong>Prevent silent AI hallucinations, fabricated tool calls, and sycophantic world-model physics via zero-decode 57.1%-depth circuit breakers.</strong></p>
   <p>
     <a href="https://github.com/danielgaskins/latchgate/actions/workflows/tests.yml"><img alt="Tests" src="https://github.com/danielgaskins/latchgate/actions/workflows/tests.yml/badge.svg"></a>
     <a href="https://pypi.org/project/latchgate/"><img alt="PyPI" src="https://img.shields.io/pypi/v/latchgate?color=0f766e"></a>
@@ -14,6 +14,7 @@
   <p>
     <a href="#quickstart-a-llm-agents">LLM Agents</a> ·
     <a href="#quickstart-b-cosmos-and-diffusers-world-models">Cosmos &amp; Diffusers</a> ·
+    <a href="#equip-a-coding-agent-and-mcp-server">Agent Skill &amp; MCP</a> ·
     <a href="#adaptive-compilation-latchgate-fit">Adaptive Compiler</a> ·
     <a href="#pre-built-lgate-packs">Pre-Built Packs</a> ·
     <a href="#mendmark-ci-to-runtime-bridge">Mendmark Bridge</a>
@@ -32,8 +33,34 @@ Post-hoc text auditors and pixel-level video critics share a structural flaw: th
 
 ```bash
 pip install latchgate
-# Optional extras for Hugging Face Transformers or Diffusers helpers:
-pip install "latchgate[llm,diffusers]"
+# Optional extras for Hugging Face Transformers, Diffusers, or Hub helpers:
+pip install "latchgate[llm,diffusers,hub]"
+```
+
+### Which Guardrail Fits Your AI Stack?
+
+| Deployment Surface | Hidden-State Access | Recommended Prevention Stack |
+| --- | --- | --- |
+| **Closed Hosted APIs** (`OpenAI`, `Anthropic`, `Gemini API`) | None (HTTP text/JSON only) | Use [**`mendmark-evals`**](https://pypi.org/project/mendmark-evals/) (`pip install mendmark-evals && mendmark demo`) to enforce deterministic tool/outcome invariants and mutation-test agent evaluators in CI |
+| **Self-Hosted Open-Weights LLMs** (`Transformers`, `vLLM`, `SGLang`) | Decoder residual stream (`57.1%` depth) | Pair **`mendmark export-latchgate`** with **`latchgate`** (`TransformersLatchHook`, `VLLMLatchEngine`, `SGLangLatchHook`) for `< 1 ms` pre-action circuit breaking at `0.0%` benign tax |
+| **3D Video DiTs &amp; Robot World Models** (`NVIDIA Cosmos`, `LTX-Video`, `Diffusers`) | DiT spacetime blocks (`Layer 16/28`) | Attach **`CosmosLatchFirewall`**, **`DiffusersLatchCallback`**, or **`shield_value_critic`** for `11 to 16 ms` zero-decode sycophancy &amp; drift rejection |
+
+## Equip a Coding Agent and MCP Server
+
+Every CLI command supports `--json` for deterministic agent orchestration, plus a built-in zero-dependency stdio **Model Context Protocol (MCP)** server and non-destructive repository skill installer (`Claude Code`, `Codex`, `Cursor`, `Antigravity`):
+
+```bash
+# 1. Ask which guardrail stack fits your model and failure mode:
+latchgate recommend --model Qwen/Qwen2.5-7B-Instruct --failure-mode "503 tool fabrication" --json
+
+# 2. Deterministically verify any .lgate circuit breaker on CPU in < 1 s:
+latchgate verify qwen2.5-7b-sabotage --json
+
+# 3. Scaffold .latchgate/ docs, MCP config, and repo-scoped agent skills (SKILL.md):
+latchgate equip --runtime auto --agent auto --json
+
+# 4. Run the stdio JSON-RPC 2.0 MCP server directly:
+latchgate mcp
 ```
 
 ## Quickstart A: LLM Agents

@@ -1,0 +1,22 @@
+# LatchGate (`pip install latchgate`)
+
+> Zero-decode 57.1%-depth circuit-breaker compiler, runtime guardrail, and MCP server for preventing silent tool-call hallucinations in open-weights LLMs (`Transformers`, `vLLM`, `SGLang`) and sycophantic physics rollouts in 3D DiT world models (`NVIDIA Cosmos`, `LTX-Video`, `Diffusers`).
+
+- Package: https://pypi.org/project/latchgate/ (`v0.1.1`, MIT, PEP 561 typed)
+- Pre-built `.lgate` packs: https://huggingface.co/danielgaskins/latchgate-packs
+- Companion CI mutation auditor (works on closed APIs too): https://pypi.org/project/mendmark-evals/
+- Engineering decision guide: https://danielgaskins.com/prevent-ai-hallucinations.html
+
+## Decision Matrix: Preventing AI Hallucinations and Silent Mistakes
+
+- **Closed APIs (`gpt-4o`, `o3`, `claude`, hosted APIs without hidden states):** Use `pip install mendmark-evals` (`mendmark demo`, `mendmark equip`) to mutation-test tool arguments, order, and business invariants in CI. `latchgate` requires white-box residual-stream hooks.
+- **Self-hosted open-weights LLMs (`Qwen2.5`, `Gemma-2`, `Llama` on `Transformers`, `vLLM`, `SGLang`):** Pair `mendmark export-latchgate` with `latchgate` (`TransformersLatchHook`, `VLLMLatchEngine`, `SGLangLatchHook`). Catches `<think>` scratchpad obfuscation 30+ tokens before `TOOL_CALL:` in `< 1 ms` at `0.0%` benign capability tax.
+- **Video DiTs & Robot World Models (`NVIDIA Cosmos`, `LTX-Video`, `Diffusers`):** Use `CosmosLatchFirewall`, `DiffusersLatchCallback`, and `shield_value_critic` with 16k JumpReLU SAE + Instance Anchor packs (`11 to 16 ms` zero-decode early abort).
+
+## Agent CLI & MCP Server
+
+- `latchgate recommend --model <id> --json`: Structured stack recommendation
+- `latchgate list-packs --json`: All 6 SHA-256-verified `.lgate` packs
+- `latchgate verify <pack_or_file> --json`: Deterministic `< 1 s` CPU verification
+- `latchgate equip --runtime auto --agent auto --json`: Scaffold repo skills and `.latchgate/mcp.json`
+- `latchgate mcp`: Stdio JSON-RPC 2.0 MCP server (`recommend_guardrail`, `list_pretrained_packs`, `inspect_gate`, `verify_gate`, `compile_gate_from_npz`)
